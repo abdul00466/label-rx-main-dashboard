@@ -1,0 +1,34 @@
+project_id = "zknrfruvznvzissdkvvg"
+
+[functions.verify-turnstile]
+verify_jwt = false
+
+[functions.create-checkout]
+verify_jwt = true
+
+[functions.verify-payment]
+verify_jwt = true
+
+[functions.send-assignment-notification]
+verify_jwt = false
+
+[functions.send-review-notification]
+verify_jwt = false
+
+[functions.delete-user-account]
+verify_jwt = true
+
+[functions.generate-ai-report]
+verify_jwt = true
+
+[functions.env-diagnostics]
+verify_jwt = true
+
+[functions.manage-openai-key]
+verify_jwt = true
+
+[functions.manage-payment-methods]
+verify_jwt = true
+
+[functions.sync-payments]
+verify_jwt = true

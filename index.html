@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/lovable-uploads/2c661ebe-4599-443f-b13e-3aebd10f09aa.png" type="image/png">
+    <title>LabelRX App</title>
+    <meta name="description" content="Advanced product labeling and compliance management platform for regulatory review" />
+    <meta name="keywords" content="product labeling, compliance management, regulatory review, FDA, label verification" />
+    <meta name="author" content="LabelRX" />
+    <meta name="robots" content="index, follow" />
+
+    <meta property="og:title" content="LabelRX App" />
+    <meta property="og:description" content="Advanced product labeling and compliance management platform for regulatory review" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/lovable-uploads/2c661ebe-4599-443f-b13e-3aebd10f09aa.png" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="/lovable-uploads/2c661ebe-4599-443f-b13e-3aebd10f09aa.png" />
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script>
+      // Apply saved theme immediately to prevent flash
+      try {
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else if (savedTheme === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          // Use system preference if no saved theme
+          if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+          }
+        }
+        
+        // Listen for storage changes to sync theme across tabs
+        window.addEventListener('storage', function(e) {
+          if (e.key === 'theme') {
+            if (e.newValue === 'dark') {
+              document.documentElement.classList.add('dark');
+            } else {
+              document.documentElement.classList.remove('dark');
+            }
+          }
+        });
+        
+        // Also listen for focus events to recheck theme when returning to tab
+        window.addEventListener('focus', function() {
+          const currentTheme = localStorage.getItem('theme');
+          if (currentTheme === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        });
+      } catch (error) {
+        // Silent fail for production
+      }
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
